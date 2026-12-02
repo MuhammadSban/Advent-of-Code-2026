@@ -1,11 +1,14 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include "scanlist.h"
 
 int main(int argc, char **argv){
 
-    int most[3] = {0, 0, 0};
+    int *most;
 
-    most = mostcommon();
+    most = most_common();
 
-    printf("%d\n", most[0] * most[1] * most[1])
+    printf("%d\n", most[0] * most[1] * most[2]);
+    free(most);
     return 0;
 }
