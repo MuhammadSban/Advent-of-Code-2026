@@ -9,10 +9,20 @@ int *most_common(void)
     int *hash;
     int buf;
     int *max;
+    int *max_ind;
     int temp;
+    int temp_ind;
+    int indint;
+    int val;
     hash = calloc(1000, sizeof(int));
     max = calloc(3, sizeof(int));
-    FILE *fptr = fopen("src/inputs/input", "r");
+
+    // max[0] = INT32_MAX;
+    // max[1] = INT32_MAX;
+    // max[2] = INT32_MAX;
+
+    max_ind = calloc(3, sizeof(int));
+    FILE *fptr = fopen("src/inputs/example", "r");
 
     while(fscanf(fptr, "%d\n", &buf) > 0){
         hash[buf]++;
@@ -21,16 +31,23 @@ int *most_common(void)
     fclose(fptr);
     for(int i = 0; i < 1000; i++)
     {
+        val = hash[i];
+        indint = i;
         for(int j = 0; j < 3; j++)
         {
-            if(hash[i] > max[j])
+            if(val > max[j])
             {
-                temp = hash[i];
-                hash[i] = max[j];
-                max[j] = temp;
+                temp = max[j];
+                max[j] = val;
+                val = temp;
+
+                temp_ind = max_ind[j];
+                max_ind[j] = indint;
+                indint = temp_ind;
             }
         }
     }
     free(hash);
-    return max;
+    free(max);
+    return max_ind;
 }

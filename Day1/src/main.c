@@ -8,7 +8,7 @@ int main(int argc, char **argv){
 
     most = most_common();
 
-    printf("%d\n", most[0] * most[1] * most[2]);
+    printf("%d x %d x %d = %d\n", most[0], most[1], most[2], most[0] * most[1] * most[2]);
     free(most);
     return 0;
 }
