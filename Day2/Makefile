@@ -1,6 +1,6 @@
 CFLAGS = -g -O0 -std=c99 -Wall -Wshadow -Wvla -pedantic
 GCC = gcc 
-SRCS = src/main.c src/scanlist.c
+SRCS = src/main.c src/colors.c
 OBJS = $(SRCS:%.c=%.o)
 
 all: expr aoc
@@ -11,7 +11,7 @@ aoc: $(OBJS)
 %.o: %.c
 	$(GCC) $(CFLAGS) -c $< -o $@
 
-day1: aoc
+day2: aoc
 	./aoc
 
 memory: aoc
