@@ -4,8 +4,10 @@
 
 int main(int argc, char **argv){
     int dist;
+    int maxdist;
 
     dist = color_distance();
+    maxdist = count_colors();
 
     printf("%d\n", dist);
     return 0;

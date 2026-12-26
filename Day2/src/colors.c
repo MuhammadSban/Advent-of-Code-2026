@@ -47,7 +47,59 @@ int color_distance(void)
 
         last = new;
     }
+    fclose(fptr);
+    return distance;
+}
 
+int count_colors(void) 
+{
+    char buf;
+    int distance = 0;
+    int diff = 0;
+    int *occurences;
+    occurences = calloc(6, sizeof(int));
+
+    FILE *fptr = fopen("src/inputs/input", "r");
+
+    while(fscanf(fptr, "%c", &buf) > 0){
+        switch(buf) {
+            case 'r':
+                occurences[0]++;
+                break;
+            case 'o':
+                occurences[1]++;
+                break;
+            case 'y':
+                occurences[2]++;
+                break;
+            case 'g':
+                occurences[3]++;
+                break;
+            case 'b':
+                occurences[4]++;
+                break;
+            case 'v':
+                occurences[5]++;
+                break;
+            default: 
+                occurences[0] += 0;
+                break;
+        }
+    }
+    
+    for(int i = 0; i < 6; i++)
+    {
+        if(occurences[i] == 0)
+        {
+            diff++;
+        }
+        else
+        {
+            distance += (5 - diff);
+            diff = 0;
+            distance += 6 * (occurences[i] - 1);
+        }
+    }
     fclose(fptr);
     return distance;
 }
