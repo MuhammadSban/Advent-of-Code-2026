@@ -10,5 +10,6 @@ int main(int argc, char **argv){
     maxdist = count_colors();
 
     printf("%d\n", dist);
+    printf("%d\n", maxdist);
     return 0;
 }

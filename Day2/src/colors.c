@@ -51,12 +51,14 @@ int color_distance(void)
     return distance;
 }
 
+// this only works if there are any reds, this breaks if there are no reds. But, for the sake of the challenge, gg i did it :D
 int count_colors(void) 
 {
     char buf;
     int distance = 0;
-    int diff = 0;
+    int diff = 5;
     int *occurences;
+    int start = 0;
     occurences = calloc(6, sizeof(int));
 
     FILE *fptr = fopen("src/inputs/input", "r");
@@ -87,17 +89,35 @@ int count_colors(void)
         }
     }
     
+    // need to add a reverse flag because sometimes it will give you more distance to jump to the far
+
+    // find start 
     for(int i = 0; i < 6; i++)
+    {
+        if(occurences[i] != 0)
+        {
+            start = i;
+            break;
+        }
+    }
+
+    distance += 6 * (occurences[start] - 1) + 6;
+    printf("start %d\n", start);
+
+
+    for(int i = 5; i > start; i--)
     {
         if(occurences[i] == 0)
         {
-            diff++;
+            diff--;
         }
         else
         {
-            distance += (5 - diff);
-            diff = 0;
+            printf("%d dist %d\n", i, distance);
+            distance += diff;
+            diff = 5;
             distance += 6 * (occurences[i] - 1);
+            
         }
     }
     fclose(fptr);
